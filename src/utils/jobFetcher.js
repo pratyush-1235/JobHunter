@@ -33,7 +33,7 @@ const fetchRemoteOK = async () => {
       title: job.title || '',
       company: job.company || '',
       url: job.url || '',
-      tags: (job.tags || []).split(',').map((t) => t.trim()),
+      tags: Array.isArray(job.tags) ? job.tags : String(job.tags || '').split(',').map((tag) => tag.trim()).filter(Boolean),
       jobType: job.jobType || 'full-time',
       salary: job.salary ? `${job.salary}` : '',
       location: 'Remote',
